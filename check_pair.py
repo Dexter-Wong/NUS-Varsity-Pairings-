@@ -1,7 +1,7 @@
 # check_pair.py
 from collections import Counter
 from pathlib import Path
-from typing import List, Tuple
+from typing import List, Tuple, Union, Optional, Set
 
 Person = str
 Pair = Tuple[Person, Person]
@@ -24,7 +24,7 @@ def parse_training_blob(blob: str) -> List[Pair]:
         pairs.append((clean_name(a), clean_name(b)))
     return pairs
 
-def load_sessions_from_folder(folder: str | Path, *, skip_files: set[str] | None = None) -> List[List[Pair]]:
+def load_sessions_from_folder(folder: Union[str, Path], *, skip_files: Optional[Set[str]] = None) -> List[List[Pair]]:
     """
     Loads all session files in folder (your history files like 020126, 040925, ...)
     Skips non-files and hidden files. You can also skip specific filenames.

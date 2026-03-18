@@ -3,13 +3,14 @@ from collections import Counter, defaultdict
 from itertools import combinations
 from src.parse import load_sessions_from_folder
 from pathlib import Path
+from typing import Tuple, List, Dict, Union
 
 
-def norm_pair(a: str, b: str) -> tuple[str, str]:
+def norm_pair(a: str, b: str) -> Tuple[str, str]:
     """Order-independent pair key."""
     return tuple(sorted((a, b)))
 
-def load_attendees(path: str | Path) -> list[str]:
+def load_attendees(path: Union[str, Path]) -> List[str]:
     """
     Loads today's attendees from a file (one name per line).
     Normalizes spacing and removes duplicates while preserving order.
@@ -29,7 +30,7 @@ def load_attendees(path: str | Path) -> list[str]:
     return attendees
 
 
-def build_pair_counts(history_sessions: list[list[tuple[str, str]]]) -> Counter:
+def build_pair_counts(history_sessions: List[List[Tuple[str, str]]]) -> Counter:
     """Count how many times each pair happened across all history sessions."""
     counts = Counter()
     for session in history_sessions:
@@ -38,7 +39,7 @@ def build_pair_counts(history_sessions: list[list[tuple[str, str]]]) -> Counter:
     return counts
 
 
-def bucket_pairs_by_frequency(attendees: list[str], pair_counts: Counter) -> dict[int, list[tuple[str, str]]]:
+def bucket_pairs_by_frequency(attendees: List[str], pair_counts: Counter) -> Dict[int, List[Tuple[str, str]]]:
     """
     Buckets all possible pairs among attendees by historical frequency.
     {0: [(A,B), ...], 1: [...], 2: [...], ...}
@@ -55,7 +56,7 @@ def bucket_pairs_by_frequency(attendees: list[str], pair_counts: Counter) -> dic
     return dict(sorted(buckets.items()))
 
 
-def zero_pair_list_by_person(attendees: list[str], pair_counts: Counter) -> dict[str, list[str]]:
+def zero_pair_list_by_person(attendees: List[str], pair_counts: Counter) -> Dict[str, List[str]]:
     """
     For each person, list the names of those they've been paired with 0 times
     (restricted to the current attendees list).
@@ -73,7 +74,7 @@ def zero_pair_list_by_person(attendees: list[str], pair_counts: Counter) -> dict
     return out
 
 
-def print_zero_pair_list(zeros_by_person: dict[str, list[str]], hide_none: bool = False) -> None:
+def print_zero_pair_list(zeros_by_person: Dict[str, List[str]], hide_none: bool = False) -> None:
     for person in sorted(zeros_by_person.keys()):
         partners = zeros_by_person[person]
         if not partners and hide_none:

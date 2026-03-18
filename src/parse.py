@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import List, Tuple
+from typing import List, Tuple, Union
 
 Person = str
 
@@ -18,7 +18,7 @@ def parse_training_blob(blob: str) -> List[Tuple[Person, Person]]:
         pairs.append((clean_name(a), clean_name(b)))
     return pairs
 
-def load_sessions_from_folder(folder: str | Path) -> List[List[Tuple[Person, Person]]]:
+def load_sessions_from_folder(folder: Union[str, Path]) -> List[List[Tuple[Person, Person]]]:
     """
     Loads ALL files in `folder` (regardless of extension), sorted by filename.
     Skips directories and hidden files.
